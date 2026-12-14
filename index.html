@@ -1,925 +1,222 @@
 <!doctype html>
-
-
-
-  
-
-
-<html class="theme-next pisces use-motion">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8"/>
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  <link href="/vendors/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
-
-
-
-
-  
-  
-  
-  
-
-  
-    
-    
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-    
-    
-    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
-  
-
-
-
-
-
-
-<link href="/vendors/font-awesome/css/font-awesome.min.css?v=4.4.0" rel="stylesheet" type="text/css" />
-
-<link href="/css/main.css?v=5.0.1" rel="stylesheet" type="text/css" />
-
-
-  <meta name="keywords" content="Hexo, NexT" />
-
-
-
-
-
-
-
-
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=5.0.1" />
-
-
-
-
-
-
-<meta name="description" content="security">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Acu">
-<meta property="og:url" content="http://yoursite.com/index.html">
-<meta property="og:site_name" content="Acu">
-<meta property="og:description" content="security">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Acu">
-<meta name="twitter:description" content="security">
-
-
-
-<script type="text/javascript" id="hexo.configuration">
-  var NexT = window.NexT || {};
-  var CONFIG = {
-    scheme: 'Pisces',
-    sidebar: {"position":"left","display":"post"},
-    fancybox: true,
-    motion: true,
-    duoshuo: {
-      userId: 0,
-      author: '博主'
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投研工具 · bianhezhen</title>
+  <meta name="description" content="查看港股每日回购、历史公告与交易明细，订阅美股财报日历。">
+  <meta name="theme-color" content="#fbfbf8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23096257'/%3E%3Cpath d='M8 24V15m8 9V8m8 16V12' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #172e31;
+      --muted: #54686b;
+      --accent: #096257;
+      --rule: #d5dfdc;
+      --icon: 52px;
+      --gap: 22px;
+      --space: 30px;
     }
-  };
-</script>
-
-  <title> Acu </title>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fbfbf8;
+      color: var(--ink);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      width: min(800px, 88%);
+      margin: clamp(44px, 11vh, 132px) auto 60px;
+    }
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+    }
+    .masthead { padding-bottom: 28px; }
+    .domain {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font: 500 14px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    h1 {
+      margin: 12px 0 0;
+      font-size: clamp(32px, 4.5vw, 44px);
+      line-height: 1.25;
+      letter-spacing: .04em;
+    }
+    .harbour { width: 46%; height: auto; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { border-bottom: 1px solid var(--rule); }
+    a {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: #09625715;
+    }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .project {
+      display: grid;
+      grid-template-columns: var(--icon) 1fr auto;
+      align-items: center;
+      gap: var(--gap);
+      padding-block: var(--space);
+    }
+    .icon {
+      width: var(--icon);
+      height: var(--icon);
+      padding: 23%;
+      border-radius: 14px;
+      background: #e2f1eb;
+      color: #117363;
+    }
+    .reports .icon { background: #e8eef7; color: #3c6295; }
+    .calendar .icon { background: #faeddd; color: #a25b1c; }
+    .line {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    strong { display: block; font-size: 21px; font-weight: 600; line-height: 1.45; }
+    small { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); text-wrap: balance; }
+    .arrow { width: 24px; height: 24px; color: #54736e; }
+    .project:is(:hover, :focus-visible) strong,
+    .project:is(:hover, :focus-visible) .arrow { color: var(--accent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .arrow { transition: transform .18s ease; }
+      .project:is(:hover, :focus-visible) .arrow { transform: translateX(4px); }
+    }
+    .reports .project { padding-bottom: 4px; }
+    .shortcuts {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-left: calc(var(--icon) + var(--gap));
+      padding-bottom: calc(var(--space) - 10px);
+    }
+    .shortcuts a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .shortcuts a + a::before {
+      content: "";
+      height: 13px;
+      margin-inline: 16px;
+      border-left: 1px solid #bdcdca;
+    }
+    .shortcuts a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 600px) {
+      :root { --icon: 40px; --gap: 13px; --space: 24px; }
+      main { width: auto; margin: 42px 6% 36px; }
+      .masthead { padding-bottom: 20px; }
+      .domain { font-size: 12px; gap: 7px; }
+      h1 { margin-top: 8px; }
+      .harbour { width: 43%; }
+      .icon { border-radius: 11px; padding: 20%; }
+      strong { font-size: 18px; }
+      small { font-size: 14px; }
+      .arrow { width: 20px; height: 20px; }
+      .shortcuts a + a::before { margin-inline: 10px; }
+    }
+    @media (max-width: 360px) {
+      .harbour { width: 36%; }
+      .shortcuts { margin-left: 0; justify-content: center; }
+    }
+  </style>
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
-
-  
-
-
-
-
-
-
-
-
-
-
-  
-  
-    
-  
-
-  <div class="container one-collumn sidebar-position-left 
-   page-home 
- ">
-    <div class="headband"></div>
-
-    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-meta ">
-  
-
-  <div class="custom-logo-site-title">
-    <a href="/"  class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <span class="site-title">Acu</span>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-  <p class="site-subtitle">bianhezhen</p>
-</div>
-
-<div class="site-nav-toggle">
-  <button>
-    <span class="btn-bar"></span>
-    <span class="btn-bar"></span>
-    <span class="btn-bar"></span>
-  </button>
-</div>
-
-<nav class="site-nav">
-  
-
-  
-    <ul id="menu" class="menu">
-      
-        
-        <li class="menu-item menu-item-home">
-          <a href="/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
-            
-            首页
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-categories">
-          <a href="/categories" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-th"></i> <br />
-            
-            分类
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-about">
-          <a href="/about" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
-            
-            关于
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-archives">
-          <a href="/archives" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
-            
-            归档
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-tags">
-          <a href="/tags" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
-            
-            标签
-          </a>
-        </li>
-      
-
-      
-    </ul>
-  
-
-  
-</nav>
-
- </div>
+<body>
+  <main>
+    <header>
+      <div class="masthead">
+        <div class="domain">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path d="M0 8h4v9H0zM7 1h4v16H7zM14 5h4v12h-4z"/>
+          </svg>
+          bianhezhen.github.io
+        </div>
+        <h1>投研工具</h1>
+      </div>
+      <svg class="harbour" viewBox="0 0 370 136" fill="none" aria-hidden="true">
+        <circle cx="278" cy="51" r="26" fill="#f1ac6a"/>
+        <path fill="#e1eeea" d="M6 113 46 96l14 1 31-16 20 4 33-22 19 6 26-13 30 14 13-2 31 23 29-8 23 3 30-12 25 3v36Z"/>
+        <path fill="#bfd9d2" d="M54 113 87 99l19 1 33-14 25 7 26-11 16 7 15-4 33 10 33-8 12 2 37-14 34 10v28Z"/>
+        <g fill="#80b1a7">
+          <path d="M80 113V98h10v-7h9v22zm24 0V78h16v35zm27 0V69h9v44zm31 0V83h8V71h10v42zm37 0V88h17v25zm42 0V75h13v38zm39 0V70h10v43zm28 0V86h14V67h12v46zm42 0V81h11v32z"/>
+        </g>
+        <g stroke="#215e59" stroke-width="2" stroke-linejoin="round">
+          <path fill="#36786e" d="M123 113V68l6-6 6 6v45zm21 0V41l3-15h3v-5h7v5h3l3 15v72zm33 0V79h11v34zm18 0V62l4-4h5l4 4v51zm60 0V89h16v24zm41 0V63h16v50zm39 0V63l10-10v60z"/>
+          <path fill="#f6f9f4" d="M215 113V73l14-14V38l14 13v62z"/>
+          <path d="M229 38V16m7 29V24m-7 35 14 14-28 28m0-28 28 28m57-38v-9h8v9m-4-9v-8"/>
+        </g>
+        <path d="M150 34v65m6-65v65m146-30v36m5-36v36" stroke="#9bcac1" stroke-width="1.6"/>
+        <path d="M69 113v-6h16v-5h9v-6h14v9h30v-7h26v4h18v-8h9v11h18v-7h12v15h24v-10h18v-4h13V84h6v-4h5v17h16v7h14v-8h11v7h20v-6h19v16Z" fill="#205853"/>
+        <g stroke="#70a39b" stroke-linecap="round" stroke-width="1.5">
+          <path d="M14 114h355m-285 6h56m9 0h26m32 0h67m10 0h36m6 0h31m-235 6h40m67 0h21m48 0h10"/>
+        </g>
+        <path d="M46 82v23m-13 0h27l-4 5H38Z" stroke="#205853" stroke-width="1.6" fill="#205853"/>
+        <path d="M43 85v17H32Zm6 5 9 12h-9Z" fill="#e18948"/>
+      </svg>
     </header>
-
-    <main id="main" class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          <div id="content" class="content">
-            
-  <section id="posts" class="posts-expand">
-    
-      
-
-  
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-            
-            
-              
-                
-                <a class="post-title-link" href="/2016/05/26/python的一些惯用法/" itemprop="url">
-                  python的一些惯用法
-                </a>
-              
-            
-          </h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            <span class="post-meta-item-icon">
-              <i class="fa fa-calendar-o"></i>
+    <nav aria-label="投研工具">
+      <ul>
+        <li>
+          <a class="project" href="https://bianhezhen.github.io/hkex-buyback-monitor/">
+            <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3v18h18M6 14l5-5 4 3 6-7m-5 0h5v5"/>
+            </svg>
+            <span>
+              <strong>港股回购监察</strong>
+              <small>查看每日回购金额、实时股价和回购占市值比例，支持导出 Excel。</small>
             </span>
-            <span class="post-meta-item-text">发表于</span>
-            <time itemprop="dateCreated" datetime="2016-05-26T22:41:31+08:00" content="2016-05-26">
-              2016-05-26
-            </time>
-          </span>
-
-          
-            <span class="post-category" >
-              &nbsp; | &nbsp;
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-              
-                <span itemprop="about" itemscope itemtype="https://schema.org/Thing">
-                  <a href="/categories/python/" itemprop="url" rel="index">
-                    <span itemprop="name">python</span>
-                  </a>
-                </span>
-
-                
-                
-
-              
+            <svg class="arrow line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+        </li>
+        <li class="reports">
+          <a class="project" href="https://bianhezhen.github.io/hkex-buyback-monitor_v1/">
+            <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 5h6"/>
+            </svg>
+            <span>
+              <strong>港股回购报告</strong>
+              <small>按日期查询近五年的回购公告和交易明细，追踪公司回购节奏。</small>
             </span>
-          
-
-          
-            
-          
-
-          
-
-          
-          
-
-          
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          惯用法迭代一个数组1234array = [1, 2, 3, 4, 5]  # or whateverfor i in range(len(array)):    # Do something with 'i'.
-文件读取123f = open("a.txt", "r")   # 加载为一个列表fo
-          ...
-
-          <div class="post-more-link text-center">
-            <a class="btn" href="/2016/05/26/python的一些惯用法/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
+            <svg class="arrow line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+          <div class="shortcuts">
+            <a href="https://bianhezhen.github.io/hkex-buyback-monitor_v1/insights.html">回购洞察</a>
+            <a href="https://bianhezhen.github.io/hkex-buyback-monitor_v1/announcements.html">公告汇总</a>
+            <a href="https://bianhezhen.github.io/hkex-buyback-monitor_v1/details.html">回购明细</a>
           </div>
-        
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-
-
-    
-      
-
-  
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-            
-            
-              
-                
-                <a class="post-title-link" href="/2016/05/16/python多线程/" itemprop="url">
-                  python多线程
-                </a>
-              
-            
-          </h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            <span class="post-meta-item-icon">
-              <i class="fa fa-calendar-o"></i>
+        </li>
+        <li class="calendar">
+          <a class="project" href="https://bianhezhen.github.io/OhEarningsCal/">
+            <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2"/>
+              <path d="M7 3v4m10-4v4M3 10h18M8 15h.3m3.7 0h.3m3.7 0h.3" stroke-width="2"/>
+            </svg>
+            <span>
+              <strong>美股财报日历</strong>
+              <small>将美股公司的财报发布日期同步到个人日历。</small>
             </span>
-            <span class="post-meta-item-text">发表于</span>
-            <time itemprop="dateCreated" datetime="2016-05-16T09:15:50+08:00" content="2016-05-16">
-              2016-05-16
-            </time>
-          </span>
-
-          
-            <span class="post-category" >
-              &nbsp; | &nbsp;
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-              
-                <span itemprop="about" itemscope itemtype="https://schema.org/Thing">
-                  <a href="/categories/python/" itemprop="url" rel="index">
-                    <span itemprop="name">python</span>
-                  </a>
-                </span>
-
-                
-                
-
-              
-            </span>
-          
-
-          
-            
-          
-
-          
-
-          
-          
-
-          
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          多线程12345678910111213141516171819202122232425262728293031323334353637383940# coding=utf-8import threadingimport timeimport logginglogging.basicConfig(l
-          ...
-
-          <div class="post-more-link text-center">
-            <a class="btn" href="/2016/05/16/python多线程/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-
-
-    
-      
-
-  
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-            
-            
-              
-                
-                <a class="post-title-link" href="/2016/05/15/hello-world/" itemprop="url">
-                  Hello World
-                </a>
-              
-            
-          </h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            <span class="post-meta-item-icon">
-              <i class="fa fa-calendar-o"></i>
-            </span>
-            <span class="post-meta-item-text">发表于</span>
-            <time itemprop="dateCreated" datetime="2016-05-15T12:06:54+08:00" content="2016-05-15">
-              2016-05-15
-            </time>
-          </span>
-
-          
-
-          
-            
-          
-
-          
-
-          
-          
-
-          
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in 
-          ...
-
-          <div class="post-more-link text-center">
-            <a class="btn" href="/2016/05/15/hello-world/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-
-
-    
-      
-
-  
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-            
-            
-              
-                
-                <a class="post-title-link" href="/2013/07/13/hello-world_2/" itemprop="url">
-                  Hello World
-                </a>
-              
-            
-          </h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            <span class="post-meta-item-icon">
-              <i class="fa fa-calendar-o"></i>
-            </span>
-            <span class="post-meta-item-text">发表于</span>
-            <time itemprop="dateCreated" datetime="2013-07-13T20:46:25+08:00" content="2013-07-13">
-              2013-07-13
-            </time>
-          </span>
-
-          
-            <span class="post-category" >
-              &nbsp; | &nbsp;
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-              
-                <span itemprop="about" itemscope itemtype="https://schema.org/Thing">
-                  <a href="/categories/Hexo/" itemprop="url" rel="index">
-                    <span itemprop="name">Hexo</span>
-                  </a>
-                </span>
-
-                
-                
-
-              
-            </span>
-          
-
-          
-            
-          
-
-          
-
-          
-          
-
-          
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in 
-          ...
-
-          <div class="post-more-link text-center">
-            <a class="btn" href="/2013/07/13/hello-world_2/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-
-
-    
-  </section>
-
-  
-
-
-          </div>
-          
-
-
-          
-
-        </div>
-        
-          
-  
-  <div class="sidebar-toggle">
-    <div class="sidebar-toggle-line-wrap">
-      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
-    </div>
-  </div>
-
-  <aside id="sidebar" class="sidebar">
-    <div class="sidebar-inner">
-
-      
-
-      
-
-      <section class="site-overview sidebar-panel  sidebar-panel-active ">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-          <img class="site-author-image" itemprop="image"
-               src="/images/avatar.gif"
-               alt="applebian" />
-          <p class="site-author-name" itemprop="name">applebian</p>
-          <p class="site-description motion-element" itemprop="description">security</p>
-        </div>
-        <nav class="site-state motion-element">
-          <div class="site-state-item site-state-posts">
-            <a href="/archives">
-              <span class="site-state-item-count">4</span>
-              <span class="site-state-item-name">日志</span>
-            </a>
-          </div>
-
-          
-            <div class="site-state-item site-state-categories">
-              <a href="/categories">
-                <span class="site-state-item-count">2</span>
-                <span class="site-state-item-name">分类</span>
-              </a>
-            </div>
-          
-
-          
-            <div class="site-state-item site-state-tags">
-              <a href="/tags">
-                <span class="site-state-item-count">4</span>
-                <span class="site-state-item-name">标签</span>
-              </a>
-            </div>
-          
-
-        </nav>
-
-        
-
-        <div class="links-of-author motion-element">
-          
-            
-              <span class="links-of-author-item">
-                <a href="https://github.com/bianhezhen" target="_blank" title="GitHub">
-                  
-                    <i class="fa fa-fw fa-github"></i>
-                  
-                  GitHub
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="https://twitter.com/bianhezhen" target="_blank" title="Twitter">
-                  
-                    <i class="fa fa-fw fa-twitter"></i>
-                  
-                  Twitter
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="http://weibo.com/bianhezhen" target="_blank" title="微博">
-                  
-                    <i class="fa fa-fw fa-globe"></i>
-                  
-                  微博
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="http://www.zhihu.com/people/bianhezhen" target="_blank" title="知乎">
-                  
-                    <i class="fa fa-fw fa-globe"></i>
-                  
-                  知乎
-                </a>
-              </span>
-            
-          
-        </div>
-
-        
-        
-
-        
-        
-
-      </section>
-
-      
-
-    </div>
-  </aside>
-
-
-        
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="footer-inner">
-        <div class="copyright" >
-  
-  &copy; 
-  <span itemprop="copyrightYear">2016</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">applebian</span>
-</div>
-
-
-        
-
-        
-      </div>
-    </footer>
-
-    <div class="back-to-top">
-      <i class="fa fa-arrow-up"></i>
-    </div>
-  </div>
-
-  
-
-<script type="text/javascript">
-  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
-    window.Promise = null;
-  }
-</script>
-
-
-
-
-
-
-
-
-
-  
-
-
-
-  
-  <script type="text/javascript" src="/vendors/jquery/index.js?v=2.1.3"></script>
-
-  
-  <script type="text/javascript" src="/vendors/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
-
-  
-  <script type="text/javascript" src="/vendors/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
-
-  
-  <script type="text/javascript" src="/vendors/velocity/velocity.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/vendors/velocity/velocity.ui.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/vendors/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/utils.js?v=5.0.1"></script>
-
-  <script type="text/javascript" src="/js/src/motion.js?v=5.0.1"></script>
-
-
-
-  
-  
-
-
-  <script type="text/javascript" src="/js/src/affix.js?v=5.0.1"></script>
-
-  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=5.0.1"></script>
-
-
-
-  
-
-  
-
-
-  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.0.1"></script>
-
-
-
-  
-
-
-
-  
-
-
-
-  
-  
-  
-
-  
-
-  
-
+            <svg class="arrow line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
 </body>
 </html>
