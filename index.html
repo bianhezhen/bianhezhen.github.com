@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>投研工具 · bianhezhen</title>
-  <meta name="description" content="查看港股每日回购、历史公告与交易明细，订阅美股财报日历。">
+  <meta name="description" content="查看港股每日回购、历史公告与交易明细，追踪股东权益变动，订阅美股财报日历。">
   <meta name="theme-color" content="#fbfbf8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23096257'/%3E%3Cpath d='M8 24V15m8 9V8m8 16V12' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <style>
@@ -73,6 +73,7 @@
       color: #117363;
     }
     .reports .icon { background: #e8eef7; color: #3c6295; }
+    .shareholders .icon { background: #eee9f7; color: #705399; }
     .calendar .icon { background: #faeddd; color: #a25b1c; }
     .line {
       fill: none;
@@ -198,6 +199,26 @@
             <a href="https://bianhezhen.github.io/hkex-buyback-monitor_v1/insights.html">回购洞察</a>
             <a href="https://bianhezhen.github.io/hkex-buyback-monitor_v1/announcements.html">公告汇总</a>
             <a href="https://bianhezhen.github.io/hkex-buyback-monitor_v1/details.html">回购明细</a>
+          </div>
+        </li>
+        <li class="reports shareholders">
+          <a class="project" href="https://bianhezhen.github.io/hkex-shareholders-equity-change-monitor/">
+            <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="4"/>
+              <path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/>
+            </svg>
+            <span>
+              <strong>港股股东权益变动</strong>
+              <small>追踪大股东、董事及最高行政人员的权益变动，查阅港交所披露原文。</small>
+            </span>
+            <svg class="arrow line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+          <div class="shortcuts">
+            <a href="https://bianhezhen.github.io/hkex-shareholders-equity-change-monitor/insights.html">权益洞察</a>
+            <a href="https://bianhezhen.github.io/hkex-shareholders-equity-change-monitor/ytd.html">今年以来</a>
+            <a href="https://bianhezhen.github.io/hkex-shareholders-equity-change-monitor/latest.html">近 30 天</a>
           </div>
         </li>
         <li class="calendar">
