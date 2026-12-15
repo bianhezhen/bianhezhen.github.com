@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>投研工具 · bianhezhen</title>
-  <meta name="description" content="查看港股每日回购、历史公告与交易明细，追踪股东权益变动，订阅美股财报日历。">
+  <meta name="description" content="查看港股回购和股东权益变动，订阅美股财报日历，使用股票研究模型比较不同情景下的估值。">
   <meta name="theme-color" content="#fbfbf8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23096257'/%3E%3Cpath d='M8 24V15m8 9V8m8 16V12' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <style>
@@ -74,6 +74,7 @@
     }
     .reports .icon { background: #e8eef7; color: #3c6295; }
     .shareholders .icon { background: #eee9f7; color: #705399; }
+    .models .icon { background: #e0f0f4; color: #24677c; }
     .calendar .icon { background: #faeddd; color: #a25b1c; }
     .line {
       fill: none;
@@ -130,6 +131,49 @@
     @media (max-width: 360px) {
       .harbour { width: 36%; }
       .shortcuts { margin-left: 0; justify-content: center; }
+    }
+    .model-directory {
+      margin: 10px 0 calc(var(--space) - 10px) calc(var(--icon) + var(--gap));
+      font-size: 14px;
+    }
+    .model-directory dl { margin: 0; }
+    .model-directory dl > div {
+      display: grid;
+      grid-template-columns: 8em minmax(0, 1fr);
+      border-top: 1px solid #e4eae7;
+      padding-block: 5px;
+    }
+    .model-directory dt { font-weight: 600; padding-top: 10px; }
+    .model-directory dd {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 12px;
+      margin: 0;
+    }
+    .model-directory a {
+      display: flex;
+      align-items: center;
+      min-height: 42px;
+      padding-block: 6px;
+      color: var(--accent);
+      text-wrap: balance;
+    }
+    .model-directory summary {
+      padding-block: 12px;
+      border-top: 1px solid #e4eae7;
+      color: var(--accent);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .model-directory :is(a, summary):hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 820px) {
+      .model-directory dd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .model-directory { margin-left: 0; }
+      .model-directory dl > div { grid-template-columns: 1fr; }
+      .model-directory dt { padding-top: 6px; }
+      .model-directory a { min-height: 44px; }
     }
   </style>
 </head>
@@ -235,6 +279,144 @@
               <path d="M4 12h16m-7-7 7 7-7 7"/>
             </svg>
           </a>
+        </li>
+        <li class="reports models" id="stock-research-models">
+          <a class="project" href="https://bianhezhen.github.io/stock-research-models/">
+            <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5v4m0 8v4M12 2v3m0 7v5M19 7v4m0 7v3"/>
+              <rect x="3" y="9" width="4" height="8" rx="1"/>
+              <rect x="10" y="5" width="4" height="7" rx="1"/>
+              <rect x="17" y="11" width="4" height="7" rx="1"/>
+            </svg>
+            <span>
+              <strong>股票研究模型</strong>
+              <small>打开总控台查看股价和市值，或按行业进入估值模型与专题报告。</small>
+            </span>
+            <svg class="arrow line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+          <div class="model-directory">
+            <dl>
+              <div>
+                <dt>石油与天然气</dt>
+                <dd>
+                  <a href="https://bianhezhen.github.io/stock-research-models/oil/index.html">中海油估值与派息</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/oil/earnings-lab.html">六大油企盈利预测</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/oil/petrochina/index.html">中国石油油价敏感度</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/oil/brent85.html">布油 85 美元情景估值</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/oil/oxy-2025.html">西方石油与页岩油</a>
+                </dd>
+              </div>
+              <div>
+                <dt>黄金与矿业</dt>
+                <dd>
+                  <a href="https://bianhezhen.github.io/stock-research-models/gold/hk-12-gold-miners-v3.html">香港 12 家金矿股</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/gold/index.html">金矿股研究室</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/mining/zijin-2899.html">紫金矿业业绩预测</a>
+                </dd>
+              </div>
+              <div>
+                <dt>煤炭</dt>
+                <dd>
+                  <a href="https://bianhezhen.github.io/stock-research-models/coal/index.html">港股煤企分部分析</a>
+                </dd>
+              </div>
+              <div>
+                <dt>集运与油运</dt>
+                <dd>
+                  <a href="https://bianhezhen.github.io/stock-research-models/shipping/index.html">中远海控与国际同业</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/shipping/shipping-sensitivity-report.html">集运敏感度报告</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/shipping/cosco-energy-1138.html">中远海能运价模型</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/shipping/1138-research.html">中远海能深度研究</a>
+                </dd>
+              </div>
+              <div>
+                <dt>半导体</dt>
+                <dd>
+                  <a href="https://bianhezhen.github.io/stock-research-models/value/semiconductor.html">三星电子与 SK 海力士</a>
+                </dd>
+              </div>
+              <div>
+                <dt>高息与净现金</dt>
+                <dd>
+                  <a href="https://bianhezhen.github.io/stock-research-models/value/moat-dividend.html">护城河收息组合</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/value/net-cash-dividend.html">破净现金收息组合</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/value/net-cash-pb.html">净现金与低市净率</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/value/hsi-core-three.html">高息核心三股</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/value/hsi-high-dividend.html">恒指高息股估值</a>
+                  <a href="https://bianhezhen.github.io/stock-research-models/value/wh-group-0288.html">万洲国际专题</a>
+                </dd>
+              </div>
+              <div>
+                <dt>研究报告</dt>
+                <dd>
+                  <a href="https://github.com/bianhezhen/stock-research-models/blob/main/gold/HK_12_GOLD_MINERS_V3_REPORT.md">金矿股研究报告</a>
+                  <a href="https://github.com/bianhezhen/stock-research-models/blob/main/value/MOAT_DIVIDEND_MODEL.md">护城河收息报告</a>
+                  <a href="https://github.com/bianhezhen/stock-research-models/blob/main/value/NET_CASH_DIVIDEND_MODEL.md">破净现金收息报告</a>
+                </dd>
+              </div>
+            </dl>
+            <details>
+              <summary>下载 Excel 模型与研究底稿</summary>
+              <dl>
+                <div>
+                  <dt>总索引</dt>
+                  <dd>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/index/Codex_Backup_跨板塊研究總索引_2026Q3_20261129_現行版.xlsx" download>跨行业研究总索引</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>石油与天然气</dt>
+                  <dd>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/oil/國際油企與中海油_00883HK_統一IFRS口徑對比與估值模型_20261129.xlsx" download>国际油企与中海油</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/oil/cnooc-model-v34-2026Q3-notes.docx" download>中海油模型说明（Word）</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>黄金与矿业</dt>
+                  <dd>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/gold/1031_香港12金礦股深度分析_業績壽命與金價敏感度_20261208.xlsx" download>12 家金矿股深度分析</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/gold/HK_Gold_Miners_12_Valuation_Table_20260905.xlsx" download>12 家金矿股估值表</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/gold/港股與國際金礦股_類石油股框架估值對比_20261129_現行版.xlsx" download>全球金矿股估值对比</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/gold/金礦股研究室_2259_實績回測與三年金價壓力測試_20261203.xlsx" download>紫金黄金金价压力测试</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/gold/gold-research-2259.xlsx" download>紫金黄金逐矿回测</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/mining/zijin_mining_framework_2026_updated.xlsx" download>紫金矿业五年分析</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>煤炭</dt>
+                  <dd>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/coal/煤炭股_1088龍頭Benchmark_IFRS分部三表敏感度_V3_20261008.xlsx" download>煤企分部敏感度</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>集运与油运</dt>
+                  <dd>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/shipping/1919-Shipping-Model-v3.xlsx" download>中远海控集运模型</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/shipping/1138_中遠海能_18季財務回測_運價敏感度.xlsx" download>中远海能财务回测</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>半导体</dt>
+                  <dd>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/semiconductor/Samsung_SKHynix_5Y_Model_20261108.xlsx" download>三星与海力士五年模型</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>高息与净现金</dt>
+                  <dd>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/value/全港股護城河收息組合模型_v03_r2_20261207.xlsx" download>护城河收息底稿</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/value/港股破淨現金收息組合模型_20261207.xlsx" download>破净现金收息底稿</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/value/港股主板淨現金核心追蹤表_20261128.xlsx" download>净现金核心追踪表</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/value/HK_Mainboard_PB_below_1_candidate_pool.xlsx" download>低市净率候选池</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/value/00655_HKEX_SGX_2025_2026_穿透NAV研究.xlsx" download>香港华人穿透净值</a>
+                    <a href="https://bianhezhen.github.io/stock-research-models/models/value/3818_Level3_五年資金回收與估值核對_20261015.xlsx" download>中国动向资金回收</a>
+                  </dd>
+                </div>
+              </dl>
+            </details>
+          </div>
         </li>
       </ul>
     </nav>
